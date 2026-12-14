@@ -760,8 +760,18 @@ function setMuteIcon() { $("#icoSound").innerHTML = S.muted ? '<path d="M11 5 6 
 
 // input
 function pointerX(e) { const r = canvas.getBoundingClientRect(); return (e.touches ? e.touches[0].clientX : e.clientX) - r.left; }
-canvas.addEventListener("pointerdown", e => { if (G) { G.sled.tx = pointerX(e); canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId); } });
-canvas.addEventListener("pointermove", e => { if (G && (e.buttons || e.pointerType === "touch" || e.pointerType === "mouse")) G.sled.tx = pointerX(e); });
+// Cảm ứng: kéo tương đối (đặt ngón ở đâu cũng được, xe đi theo hướng vuốt) để người chơi không phải chạm sát mép màn hình,
+// nơi trình duyệt trong app (Zalo, Messenger...) và iOS dùng cho cử chỉ vuốt quay lại. Chuột trên máy tính vẫn đi theo con trỏ.
+let drag = null; const DRAG_GAIN = 1.35;
+canvas.addEventListener("pointerdown", e => { if (!G) return; e.preventDefault();
+  if (e.pointerType === "mouse") G.sled.tx = pointerX(e); else drag = { id: e.pointerId, x: pointerX(e) };
+  canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointermove", e => { if (!G) return;
+  if (e.pointerType === "mouse") { G.sled.tx = pointerX(e); return; }
+  if (drag && e.pointerId === drag.id) { const x = pointerX(e); G.sled.tx += (x - drag.x) * DRAG_GAIN; drag.x = x; } });
+const endDrag = e => { if (drag && e.pointerId === drag.id) drag = null; };
+canvas.addEventListener("pointerup", endDrag); canvas.addEventListener("pointercancel", endDrag);
+canvas.addEventListener("touchmove", e => e.preventDefault(), { passive: false });
 addEventListener("keydown", e => {
   if (!$("#s-game").classList.contains("active")) return;
   if (e.key === "ArrowLeft" || e.key === "a") keys.left = true;
