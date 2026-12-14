@@ -21,7 +21,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none !important}
-html,body{margin:0;height:100%}
+html,body{margin:0;height:100%;overscroll-behavior:none}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;overflow-x:hidden;
   background-image:radial-gradient(120% 60% at 50% -10%,#2A3F66 0%,rgba(14,22,38,0) 60%),linear-gradient(180deg,#101B30 0%,#0E1626 100%);background-attachment:fixed}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
@@ -96,9 +96,11 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;letter-spacing:-.01
 /* ---------- game ---------- */
 #s-game{position:fixed;inset:0;z-index:20;background:linear-gradient(180deg,#0B1424 0%,#1A2B4A 70%,#22375C 100%)}
 #s-game.active{display:block}
+#s-game,.overlay{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #gameCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 14px 0;pointer-events:none;max-width:560px;margin:0 auto}
 .hud .pill{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(10,18,32,.55);border:1px solid rgba(255,255,255,.12);font-weight:700;font-size:15px;backdrop-filter:blur(6px)}
+.hud .pill.time{pointer-events:none}
 .hud .pill svg{width:16px;height:16px}
 .hud .score{font-family:var(--display);font-size:30px;font-weight:800;text-shadow:0 2px 12px rgba(0,0,0,.4);line-height:1}
 .hud .score small{display:block;font-family:var(--font);font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-align:center}
@@ -194,7 +196,7 @@ table.stock td,table.stock th{padding:8px 4px;border-bottom:1px solid var(--card
 table.stock th{color:var(--faint);font-weight:600;font-size:12px}
 table.stock td.n{text-align:right;font-variant-numeric:tabular-nums}
 
-.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:80;padding:11px 16px;border-radius:12px;background:#fff;color:#111;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:all .25s;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:80;padding:11px 16px;border-radius:12px;background:#fff;color:#111;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:all .25s;max-width:90vw;text-align:center;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
@@ -417,7 +419,7 @@ table.stock td.n{text-align:right;font-variant-numeric:tabular-nums}
       <h2 class="h2">Tạm dừng</h2>
       <button class="btn btn-primary mt16" id="btnResume">Chơi tiếp</button>
       <button class="btn btn-ghost mt8" id="btnQuit">Bỏ lượt này</button>
-      <p class="small mt8">Bỏ lượt vẫn bị tính là đã dùng 1 lượt.</p>
+      <p class="small mt8" id="pauseNote">Bỏ lượt vẫn bị tính là đã dùng 1 lượt.</p>
     </div>
   </div>
   <div class="overlay" id="ovEnd"><div class="countdown" style="font-size:64px;animation:none">Hết giờ!</div></div>
@@ -429,7 +431,7 @@ table.stock td.n{text-align:right;font-variant-numeric:tabular-nums}
     <h2 class="h2" id="regTitle">Thông tin người chơi</h2>
     <p class="sub">Dùng để lưu điểm và gửi mã quà cho bạn.</p>
     <label class="field"><span>Họ và tên</span><input id="fName" autocomplete="name" placeholder="Nguyễn Văn A" maxlength="40"></label>
-    <label class="field"><span>Số điện thoại</span><input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" maxlength="13"></label>
+    <label class="field"><span>Số điện thoại</span><input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" maxlength="20"></label>
     <label class="field"><span>Bạn đang ở cơ sở nào?</span><select id="fCs"></select></label>
     <label class="check"><input type="checkbox" id="fAgree"><span>Tôi đồng ý với <a href="#" class="link" id="lnkRules">thể lệ chương trình</a> và cho phép Tiktak liên hệ qua số điện thoại này để trao quà.</span></label>
     <div class="err" id="regErr"></div>
@@ -522,6 +524,7 @@ function beep(freq, dur = 0.08, type = "sine", vol = 0.08, slideTo) {
     o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
   } catch (e) {}
 }
+const resumeAudio = () => { try { actx && Promise.resolve(actx.resume && actx.resume()).catch(() => {}); } catch (e) {} };
 const SFX = {
   gift: () => beep(880, 0.09, "triangle", 0.08, 1320),
   star: () => { beep(988, 0.08, "triangle", 0.08); setTimeout(() => beep(1319, 0.08, "triangle", 0.08), 70); setTimeout(() => beep(1760, 0.12, "triangle", 0.07), 140); },
@@ -698,7 +701,7 @@ $("#btnRegCancel").addEventListener("click", closeReg);
 $("#regSheet").addEventListener("click", e => { if (e.target.id === "regSheet") closeReg(); });
 $("#lnkRules").addEventListener("click", e => { e.preventDefault(); closeReg(); go("rules"); });
 $("#btnReg").addEventListener("click", () => {
-  const name = $("#fName").value.trim(), phone = $("#fPhone").value.replace(/[\s.]/g, "").replace(/^\+84/, "0"), cs = $("#fCs").value;
+  const name = $("#fName").value.trim(), phone = $("#fPhone").value.replace(/[\s.\-()]/g, "").replace(/^(\+84|84)/, "0"), cs = $("#fCs").value;
   if (name.length < 2) return ($("#regErr").textContent = "Bạn nhập họ tên giúp Tiktak nhé.");
   if (!/^0(3|5|7|8|9)\d{8}$/.test(phone)) return ($("#regErr").textContent = "Số điện thoại chưa đúng (10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09).");
   if (!$("#fAgree").checked) return ($("#regErr").textContent = "Bạn cần đồng ý với thể lệ để tham gia.");
@@ -722,7 +725,7 @@ function newGame() {
   G = { state: "howto", elapsed: 0, timeLeft: CONFIG.duration, score: 0, combo: 0, maxMult: 1, gifts: 0, coal: 0, clocks: 0,
     items: [], floats: [], spawnAcc: 0.4, shake: 0, flash: 0, sled: { x: 0, tx: 0, w: 0, h: 0, y: 0, vx: 0 },
     snow: Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 2, v: 0.03 + Math.random() * 0.06, p: Math.random() * 6 })), lastTick: CONFIG.duration };
-  resizeGame(); G.sled.x = G.sled.tx = W / 2;
+  resizeGame(); G.sled.x = G.sled.tx = W / 2; drag = null;
 }
 function startFlow() {
   if (!S.player) return openReg();
@@ -730,9 +733,12 @@ function startFlow() {
   $$(".screen").forEach(s => s.classList.remove("active"));
   $("#s-game").classList.add("active");
   newGame(); updateHud(); drawLegend();
-  $("#ovHowto").classList.add("open"); $("#ovCount").classList.remove("open"); $("#ovPause").classList.remove("open"); $("#ovEnd").classList.remove("open");
+  $("#ovHowto").classList.add("open"); howtoAt = performance.now(); $("#ovCount").classList.remove("open"); $("#ovPause").classList.remove("open"); $("#ovEnd").classList.remove("open");
   cancelAnimationFrame(rafId); lastT = performance.now(); rafId = requestAnimationFrame(frame);
 }
+// bỏ qua cú chạm thứ hai của người bấm đúp "Chơi ngay"/"Chơi lại"/"Vào chơi", kẻo trúng "Để sau"/"Bắt đầu" vừa hiện ra
+let howtoAt = 0;
+$("#ovHowto").addEventListener("click", e => { if (performance.now() - howtoAt < 450) e.stopPropagation(); }, true);
 $("#btnQuitHowto").addEventListener("click", () => { G = null; go("home"); });
 $("#btnStart").addEventListener("click", () => {
   // tính lượt khi bấm bắt đầu
@@ -741,20 +747,31 @@ $("#btnStart").addEventListener("click", () => {
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume && actx.resume(); } catch (e) {}
   countdown(3);
 });
+let countT = 0;
 function countdown(n) {
   G.state = "count"; const ov = $("#ovCount"), num = $("#countNum"); ov.classList.add("open");
   const step = k => {
     num.style.animation = "none"; void num.offsetWidth; num.style.animation = "";
     num.textContent = k > 0 ? k : "Bắt đầu!"; num.style.fontSize = k > 0 ? "" : "64px";
-    if (k > 0) { SFX.tick(); setTimeout(() => step(k - 1), 750); } else { beep(990, 0.15, "triangle", 0.08); setTimeout(() => { ov.classList.remove("open"); G.state = "play"; lastT = performance.now(); }, 450); }
+    if (k > 0) { SFX.tick(); countT = setTimeout(() => step(k - 1), 750); } else { beep(990, 0.15, "triangle", 0.08); countT = setTimeout(() => { ov.classList.remove("open"); G.state = "play"; lastT = performance.now(); }, 450); }
   };
   step(n);
 }
 function pauseGame() { if (G && G.state === "play") { G.state = "pause"; $("#ovPause").classList.add("open"); } }
 $("#btnPause").addEventListener("click", pauseGame);
-$("#btnResume").addEventListener("click", () => { $("#ovPause").classList.remove("open"); G.state = "play"; lastT = performance.now(); });
+$("#btnResume").addEventListener("click", () => {
+  $("#ovPause").classList.remove("open"); resumeAudio();
+  if (G.recount) { G.recount = false; return countdown(3); }
+  G.state = "play"; lastT = performance.now();
+});
 $("#btnQuit").addEventListener("click", () => { $("#ovPause").classList.remove("open"); endGame(true); });
-document.addEventListener("visibilitychange", () => { if (document.hidden) pauseGame(); });
+document.addEventListener("visibilitychange", () => {
+  drag = null;
+  if (!document.hidden) return resumeAudio();
+  if (G && G.state === "count") { clearTimeout(countT); $("#ovCount").classList.remove("open"); G.state = "pause"; G.recount = true; $("#ovPause").classList.add("open"); } // quay lại sẽ đếm 3-2-1 lại
+  else pauseGame();
+});
+addEventListener("blur", () => { drag = null; });
 $("#btnMute").addEventListener("click", () => { S.muted = !S.muted; save(); setMuteIcon(); });
 function setMuteIcon() { $("#icoSound").innerHTML = S.muted ? '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/>' : '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'; }
 
@@ -764,11 +781,12 @@ function pointerX(e) { const r = canvas.getBoundingClientRect(); return (e.touch
 // nơi trình duyệt trong app (Zalo, Messenger...) và iOS dùng cho cử chỉ vuốt quay lại. Chuột trên máy tính vẫn đi theo con trỏ.
 let drag = null; const DRAG_GAIN = 1.35;
 canvas.addEventListener("pointerdown", e => { if (!G) return; e.preventDefault();
-  if (e.pointerType === "mouse") G.sled.tx = pointerX(e); else drag = { id: e.pointerId, x: pointerX(e) };
+  if (e.pointerType === "mouse") G.sled.tx = pointerX(e); else if (!drag) drag = { id: e.pointerId, x: pointerX(e) };
   canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId); });
 canvas.addEventListener("pointermove", e => { if (!G) return;
   if (e.pointerType === "mouse") { G.sled.tx = pointerX(e); return; }
-  if (drag && e.pointerId === drag.id) { const x = pointerX(e); G.sled.tx += (x - drag.x) * DRAG_GAIN; drag.x = x; } });
+  if (!drag) { if (e.buttons) drag = { id: e.pointerId, x: pointerX(e) }; return; } // ngón còn lại tiếp quản khi ngón đang lái đã nhấc, không làm xe nhảy
+  if (e.pointerId === drag.id) { const x = pointerX(e); G.sled.tx += (x - drag.x) * DRAG_GAIN; drag.x = x; } });
 const endDrag = e => { if (drag && e.pointerId === drag.id) drag = null; };
 canvas.addEventListener("pointerup", endDrag); canvas.addEventListener("pointercancel", endDrag);
 canvas.addEventListener("touchmove", e => e.preventDefault(), { passive: false });
@@ -1063,13 +1081,14 @@ $("#btnLookup").addEventListener("click", () => {
   const rb = $("#btnRedeem");
   if (rb) rb.addEventListener("click", () => { v.redeemed = true; v.redeemedAt = Date.now(); save(); toast("Đã xác nhận trao quà " + v.code); $("#btnLookup").click(); });
 });
-$("#btnAddTurns").addEventListener("click", () => { S.plays[today()] = 0; S.boxes[today()] = 0; save(); toast("Đã cộng lại lượt chơi và hộp quà hôm nay."); });
+$("#btnAddTurns").addEventListener("click", () => { S.plays[today()] = 0; S.boxes[today()] = 0; save(); toast(CONFIG.unlimitedTurns ? "Đã cho mở lại hộp quà hôm nay." : "Đã cộng lại lượt chơi và hộp quà hôm nay."); });
 $("#btnReset").addEventListener("click", () => { const keepMute = S.muted; S = blank(); S.muted = keepMute; save(); staffOk = false; toast("Đã xoá dữ liệu demo."); go("home"); });
 
 /* ===================== INIT ===================== */
 const qcs = new URLSearchParams(location.search).get("cs");
 if (qcs && BRANCHES.some(b => b.code === qcs.toUpperCase())) { S.cs = qcs.toUpperCase(); if (S.player) S.player.cs = S.cs; save(); }
 $("#ruTurns").textContent = CONFIG.turnsPerDay; if (CONFIG.unlimitedTurns) $("#ruTurns").closest("li").innerHTML = "Bản thử nghiệm: <b>chơi không giới hạn lượt</b>. Khi chạy thật: 3 lượt mỗi ngày."; $("#ruTh").textContent = CONFIG.threshold;
+if (CONFIG.unlimitedTurns) { $("#pauseNote").textContent = "Bỏ ván này thì điểm không được tính."; $("#btnAddTurns").textContent = "Cho mở lại hộp quà hôm nay"; }
 setMuteIcon(); renderPrizeStrip(); renderHome();
 // ?go=game|result|gift|wallet|board|rules|staff dùng để chụp màn hình kiểm tra
 const qgo = new URLSearchParams(location.search).get("go"); if (qgo && qgo !== "game") go(qgo);
