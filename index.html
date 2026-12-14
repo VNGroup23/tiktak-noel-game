@@ -450,6 +450,7 @@ const CONFIG = {
   duration: 45,          // giây mỗi lượt
   threshold: 300,        // điểm tối thiểu để mở hộp quà (chỉnh sau khi chơi thử nội bộ)
   turnsPerDay: 3,
+  unlimitedTurns: true, // bản thử nghiệm: chơi không giới hạn lượt; chạy thật thì đổi thành false
   boxesPerDay: 1,
   staffPin: "2412",
   storeKey: "tiktak-noel-demo-v1",
@@ -500,7 +501,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
-const turnsLeft = () => Math.max(0, CONFIG.turnsPerDay - (S.plays[today()] || 0));
+const turnsLeft = () => CONFIG.unlimitedTurns ? Infinity : Math.max(0, CONFIG.turnsPerDay - (S.plays[today()] || 0));
 const boxesLeft = () => Math.max(0, CONFIG.boxesPerDay - (S.boxes[today()] || 0));
 const csName = code => (BRANCHES.find(b => b.code === code) || {}).name || "Chưa chọn cơ sở";
 const csShort = code => csName(code).split("·").pop().trim();
@@ -663,7 +664,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-go]"
 function renderHome() {
   const cs = S.player ? S.player.cs : S.cs;
   $("#csChipText").textContent = cs ? csName(cs) : "Chọn cơ sở";
-  $("#stTurns").textContent = turnsLeft() + "/" + CONFIG.turnsPerDay;
+  $("#stTurns").textContent = CONFIG.unlimitedTurns ? "∞" : turnsLeft() + "/" + CONFIG.turnsPerDay;
   $("#stBest").textContent = S.best;
   $("#stBox").textContent = boxesLeft() ? "Còn " + boxesLeft() : "Đã mở";
   $("#stBox").style.fontSize = boxesLeft() ? "" : "18px";
@@ -917,7 +918,7 @@ function showResult() {
   $("#resMsg").textContent = msg;
   $("#btnOpenBox").hidden = !canBox;
   $("#btnReplay").hidden = tl === 0;
-  $("#btnReplay").textContent = "Chơi lại (còn " + tl + " lượt hôm nay)";
+  $("#btnReplay").textContent = CONFIG.unlimitedTurns ? "Chơi lại" : "Chơi lại (còn " + tl + " lượt hôm nay)";
   $("#btnReplay").className = "btn mt12 " + (canBox ? "btn-ghost" : "btn-primary");
   if (canBox) confetti(40);
 }
@@ -1058,7 +1059,7 @@ $("#btnReset").addEventListener("click", () => { const keepMute = S.muted; S = b
 /* ===================== INIT ===================== */
 const qcs = new URLSearchParams(location.search).get("cs");
 if (qcs && BRANCHES.some(b => b.code === qcs.toUpperCase())) { S.cs = qcs.toUpperCase(); if (S.player) S.player.cs = S.cs; save(); }
-$("#ruTurns").textContent = CONFIG.turnsPerDay; $("#ruTh").textContent = CONFIG.threshold;
+$("#ruTurns").textContent = CONFIG.turnsPerDay; if (CONFIG.unlimitedTurns) $("#ruTurns").closest("li").innerHTML = "Bản thử nghiệm: <b>chơi không giới hạn lượt</b>. Khi chạy thật: 3 lượt mỗi ngày."; $("#ruTh").textContent = CONFIG.threshold;
 setMuteIcon(); renderPrizeStrip(); renderHome();
 // ?go=game|result|gift|wallet|board|rules|staff dùng để chụp màn hình kiểm tra
 const qgo = new URLSearchParams(location.search).get("go"); if (qgo && qgo !== "game") go(qgo);

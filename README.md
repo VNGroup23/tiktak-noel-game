@@ -2,6 +2,8 @@
 
 Bản demo mini-game Giáng sinh 2026 cho chuỗi Tiktak Co-working Space. Mỗi lượt 45 giây: khách lái xe trượt tuyết T!KTAK hứng hộp quà và ngôi sao, né cục than. Đạt đủ điểm thì được mở hộp quà nhận ưu đãi dịch vụ của Tiktak.
 
+> **Bản thử nghiệm:** đang bật chơi không giới hạn lượt (`CONFIG.unlimitedTurns = true` trong `index.html`). Khi chạy thật đổi thành `false` để quay lại 3 lượt mỗi ngày.
+
 ## Chạy thử
 
 Không cần build: mở trực tiếp `index.html` trên trình duyệt, hoặc chạy:
