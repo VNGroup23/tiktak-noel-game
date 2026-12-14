@@ -1,8 +1,8 @@
 # Hứng quà Noel · Tiktak Co-working Space
 
-Bản demo mini-game Giáng sinh 2026 cho chuỗi Tiktak Co-working Space. Mỗi lượt 45 giây: khách lái xe trượt tuyết T!KTAK hứng hộp quà và ngôi sao, né cục than. Đạt đủ điểm thì được mở hộp quà nhận ưu đãi dịch vụ của Tiktak.
+Bản demo mini-game Giáng sinh 2026 cho chuỗi Tiktak Co-working Space. Khách lái xe trượt tuyết T!KTAK trong 45 giây, hứng logo Tiktak, ngôi sao, hộp quà và né cục than. Chơi xong thấy ngay mình đứng thứ mấy tại cơ sở và trong toàn chuỗi.
 
-> **Bản thử nghiệm:** đang bật chơi không giới hạn lượt (`CONFIG.unlimitedTurns = true` trong `index.html`). Khi chạy thật đổi thành `false` để quay lại 3 lượt mỗi ngày.
+> **Mỗi khách chỉ chơi 1 lượt.** Để nội bộ thử game không giới hạn, thêm `?test=1` vào link.
 
 ## Chạy thử
 
@@ -19,19 +19,18 @@ Game tối ưu cho điện thoại (dọc). Trên máy tính dùng chuột hoặ
 
 | Vật phẩm | Hiệu ứng |
 |---|---|
+| Logo Tiktak | +50 điểm |
 | Hộp quà | +10 điểm |
 | Ngôi sao | +30 điểm |
 | Đồng hồ | +5 giây |
 | Cục than | −20 điểm, mất combo |
 
-Hứng liên tiếp 5 món thì điểm nhân 2, liên tiếp 10 món thì nhân 3. Để rơi quà hoặc dính than là mất combo.
+Hứng liên tiếp 5 món thì điểm nhân 2, liên tiếp 10 món thì nhân 3. Để rơi logo, quà, ngôi sao hoặc dính than là mất combo.
 
-**Lượt chơi và quà:** 3 lượt mỗi ngày cho mỗi số điện thoại. Đạt từ 300 điểm trong một lượt thì được chọn 1 trong 3 hộp quà (tối đa 1 hộp mỗi ngày). Quà có mã riêng, lưu trong Ví quà; lễ tân nhập mã để xác nhận đã trao. Top 3 mỗi cơ sở nhận quà tại tiệc Giáng sinh 24/12.
-
-Bộ quà, tỉ lệ trúng và mốc điểm trong demo là số tạm, chưa chốt với vận hành.
+**Lượt chơi và xếp hạng:** mỗi khách (mỗi số điện thoại, mỗi máy) chơi 1 lượt. Bấm "Bắt đầu" là đã dùng lượt. Màn kết quả hiện vị trí của khách tại cơ sở và toàn chuỗi. Game không có phần bốc quà: quà cho người chơi do từng cơ sở thông báo riêng.
 
 ## Lưu ý về bản demo
 
-- Dữ liệu (lượt chơi, mã quà, bảng xếp hạng) chỉ lưu trên trình duyệt đang mở (localStorage). Bảng xếp hạng có tên người chơi mẫu.
-- Trang lễ tân dùng PIN demo `2412`.
-- Bản chạy thật cần máy chủ để lưu dữ liệu chung, chống gian lận điểm và quản lý kho quà.
+- Dữ liệu (lượt chơi, bảng xếp hạng) chỉ lưu trên trình duyệt đang mở (localStorage). Bảng xếp hạng có tên người chơi mẫu, nên vị trí trong demo chỉ để minh hoạ.
+- Trang lễ tân dùng PIN demo `2412`, có nút cho máy đang mở chơi lại 1 lượt.
+- Bản chạy thật cần máy chủ để xếp hạng chung giữa mọi người chơi, chặn mỗi số điện thoại chơi quá 1 lượt và chống gian lận điểm.
