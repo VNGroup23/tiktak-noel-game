@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E1626">
+<title>BTC · Hứng quà Noel · Tiktak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E1626; --bg2:#15223A; --bg3:#1C2C49;
+  --card:rgba(255,255,255,.06); --card-b:rgba(255,255,255,.10);
+  --ink:#F7F4EE; --muted:#A8B3C7; --faint:#6E7B93;
+  --orange:#F39A1E; --orange2:#E05A26; --gold:#FFD166; --red:#D7263D; --green:#46D18A;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
+body{background:radial-gradient(1200px 600px at 50% -10%,#1C2C49 0%,var(--bg) 60%) fixed}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input{font:inherit}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:26px}
+.top .sp{flex:1}
+.logo{height:30px}
+.card{background:var(--card);border:1px solid var(--card-b);border-radius:18px;padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;font-weight:700;font-size:15px;background:var(--card);border:1px solid var(--card-b)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:linear-gradient(180deg,#F7A928,var(--orange2));border:0;color:#fff}
+.btn-green{background:linear-gradient(180deg,#3FCB86,#1F9D63);border:0;color:#fff}
+.btn-red{background:linear-gradient(180deg,#F04A5E,#A8162B);border:0;color:#fff}
+.btn.armed{outline:3px solid var(--gold);outline-offset:2px}
+.small{font-size:12.5px;color:var(--faint)}
+.muted{color:var(--muted)}
+.err{color:#FF8A8A;font-size:13.5px;min-height:20px;margin-top:6px}
+.login{max-width:380px;margin:12vh auto 0}
+.login input{width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--card-b);background:rgba(0,0,0,.25);color:var(--ink);font-size:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tabs button{padding:9px 14px;border-radius:999px;background:var(--card);border:1px solid var(--card-b);font-weight:600;font-size:14px}
+.tabs button.on{background:var(--orange);border-color:var(--orange);color:#1b1206}
+.tabs .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;background:var(--faint);vertical-align:middle}
+.tabs .dot.open{background:var(--green)}.tabs .dot.closed{background:var(--gold)}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:13px;background:rgba(255,255,255,.08)}
+.pill.open{background:rgba(70,209,138,.15);color:var(--green)}
+.pill.closed{background:rgba(255,209,102,.15);color:var(--gold)}
+.pill.practice{background:rgba(141,180,255,.15);color:#8DB4FF}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.num{background:rgba(0,0,0,.18);border-radius:14px;padding:10px;text-align:center}
+.num b{display:block;font-family:var(--display);font-size:28px;line-height:1.1}
+.num span{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hint{margin-top:10px;font-size:13px;color:var(--muted)}
+.qrbox{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.qrbox canvas{width:220px;height:220px;background:#fff;border-radius:14px;padding:10px}
+.qrbox .url{font-size:12px;color:var(--muted);word-break:break-all}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07)}
+th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.t1 td,tr.t2 td,tr.t3 td{font-weight:700}
+.rk{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:13px;background:rgba(255,255,255,.08)}
+.rk.r1{background:linear-gradient(180deg,#FFE08A,#E9A825);color:#4A3100}
+.rk.r2{background:linear-gradient(180deg,#EEF1F6,#AEB7C6);color:#2B3240}
+.rk.r3{background:linear-gradient(180deg,#F2BE8E,#C47A3C);color:#3D1E05}
+.mini{padding:4px 10px;min-height:32px;font-size:12.5px;border-radius:9px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--card-b);padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center;z-index:50}
+.toast.show{opacity:1}
+/* ---------- projector ---------- */
+.proj{position:fixed;inset:0;z-index:40;background:radial-gradient(1400px 700px at 50% -10%,#22355A 0%,#0B1220 65%);display:none;padding:3.2vh 3.2vw;overflow:hidden}
+.proj.on{display:flex;flex-direction:column}
+.proj .ph{display:flex;align-items:center;gap:2vw}
+.proj .ph img{height:6vh}
+.proj .ph h2{font-size:4.6vh;flex:1}
+.proj .ph .accent{background:linear-gradient(90deg,var(--gold),var(--orange) 55%,var(--orange2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.proj .ph .state{font-size:2.4vh;font-weight:700;display:flex;align-items:center;gap:1vh}
+.proj .body{flex:1;display:grid;grid-template-columns:38% 1fr;gap:3vw;margin-top:3vh;min-height:0}
+.proj.final .body{grid-template-columns:1fr}
+.proj .qcol{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:3vh;padding:3vh}
+.proj.final .qcol{display:none}
+.proj .qcol canvas{width:min(30vw,52vh);height:min(30vw,52vh);background:#fff;border-radius:2.4vh;padding:1.6vh}
+.proj .qcol .big{font-family:var(--display);font-size:5vh;font-weight:800}
+.proj .qcol .sub{font-size:2.4vh;color:var(--muted)}
+.proj .lcol{display:flex;flex-direction:column;min-height:0}
+.proj .lcol h3{font-size:3vh;color:var(--muted);font-family:var(--font);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.proj .rows{margin-top:1.6vh;display:flex;flex-direction:column;gap:1.1vh;overflow:hidden}
+.proj .row{display:flex;align-items:center;gap:1.6vw;padding:1.2vh 1.6vw;border-radius:1.8vh;background:rgba(255,255,255,.05);font-size:3vh;transition:transform .4s}
+.proj .row .r{width:5.4vh;height:5.4vh;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:rgba(255,255,255,.1);flex:0 0 5.4vh}
+.proj .row .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.proj .row .ph2{font-size:2.2vh;color:var(--muted);margin-left:1vw;font-weight:400}
+.proj .row .sc{font-family:var(--display);font-weight:800;font-size:3.8vh}
+.proj .row.p1{background:linear-gradient(90deg,rgba(255,209,102,.32),rgba(255,209,102,.08));font-size:3.8vh}
+.proj .row.p2{background:linear-gradient(90deg,rgba(220,226,236,.22),rgba(220,226,236,.05));font-size:3.5vh}
+.proj .row.p3{background:linear-gradient(90deg,rgba(242,190,142,.24),rgba(242,190,142,.05));font-size:3.3vh}
+.proj .row.p1 .r{background:linear-gradient(180deg,#FFE08A,#E9A825);color:#4A3100}
+.proj .row.p2 .r{background:linear-gradient(180deg,#EEF1F6,#AEB7C6);color:#2B3240}
+.proj .row.p3 .r{background:linear-gradient(180deg,#F2BE8E,#C47A3C);color:#3D1E05}
+.proj .podium{display:none}
+.proj.final .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:2vw;margin:2vh auto 0;width:min(100%,150vh)}
+.proj.final .lcol{display:none}
+.pod{text-align:center;border-radius:3vh 3vh 0 0;padding:3vh 2vw;background:rgba(255,255,255,.06)}
+.pod .r{font-family:var(--display);font-weight:800;font-size:9vh;line-height:1}
+.pod .nm{font-size:4.6vh;font-weight:700;margin-top:1vh;word-break:break-word}
+.pod .ph2{font-size:2.6vh;color:var(--muted)}
+.pod .sc{font-family:var(--display);font-size:6vh;font-weight:800;margin-top:1vh}
+.pod.p1{height:58vh;background:linear-gradient(180deg,rgba(255,209,102,.35),rgba(255,209,102,.06))}
+.pod.p2{height:48vh;background:linear-gradient(180deg,rgba(220,226,236,.25),rgba(220,226,236,.05))}
+.pod.p3{height:42vh;background:linear-gradient(180deg,rgba(242,190,142,.28),rgba(242,190,142,.05))}
+.pod.p1 .r{color:var(--gold)}
+.pod.empty{opacity:.35}
+.proj .foot{margin-top:1.6vh;display:flex;justify-content:space-between;color:var(--faint);font-size:2vh}
+.proj .x{position:absolute;top:1.4vh;right:1.4vw;opacity:.25;font-size:2vh;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2)}
+.proj .x:hover{opacity:.9}
+.pulse{width:1.4vh;height:1.4vh;min-width:8px;min-height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(70,209,138,.6);animation:pulse 1.6s infinite;display:inline-block}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(70,209,138,0)}100%{box-shadow:0 0 0 0 rgba(70,209,138,0)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <img class="logo" id="logo" alt="Tiktak" src="">
+    <h1>Hứng quà Noel · Trang BTC</h1>
+    <span class="sp"></span>
+    <button class="btn" id="btnLogout" hidden>Đăng xuất</button>
+  </div>
+
+  <div class="card login" id="login">
+    <h2>Đăng nhập BTC</h2>
+    <p class="muted" style="margin:6px 0 0">Nhập mật khẩu BTC để mở và kết thúc game, xem kết quả.</p>
+    <input id="key" type="password" autocomplete="current-password" placeholder="Mật khẩu">
+    <div class="err" id="loginErr"></div>
+    <button class="btn btn-primary" id="btnLogin" style="width:100%;margin-top:6px">Vào trang BTC</button>
+  </div>
+
+  <div id="app" hidden>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid">
+      <div class="card">
+        <div class="status"><h2 id="siteName" style="font-size:22px"></h2><span class="pill" id="pillStatus"></span><span class="pill practice" id="pillPractice" hidden>Chế độ thử</span></div>
+        <div class="nums">
+          <div class="num"><b id="nPlayers">0</b><span>Đã có điểm</span></div>
+          <div class="num"><b id="nPlaying">0</b><span>Đang chơi</span></div>
+          <div class="num"><b id="nRound">1</b><span>Đợt chơi</span></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-green" id="actOpen">Mở game</button>
+          <button class="btn btn-red" id="actClose">Kết thúc game</button>
+          <button class="btn" id="actReopen">Mở lại</button>
+          <button class="btn btn-primary" id="actScreen">Màn hình chiếu</button>
+        </div>
+        <div class="hint" id="hint"></div>
+        <div class="actions" style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)">
+          <button class="btn" id="actPractice">Bật chế độ thử</button>
+          <button class="btn" id="actNewRound">Đợt chơi mới</button>
+        </div>
+        <p class="small" style="margin:8px 0 0">Chế độ thử: một người được chơi nhiều lần, dùng để chạy thử trước giờ tiệc. Đợt chơi mới: bảng xếp hạng về 0 (điểm đợt cũ vẫn lưu). Nút đỏ và nút đợt mới cần bấm 2 lần.</p>
+      </div>
+      <div class="card qrbox">
+        <b>Mã QR vào chơi</b>
+        <canvas id="qr" width="400" height="400"></canvas>
+        <div class="url" id="qrUrl"></div>
+        <div class="actions" style="margin-top:0;justify-content:center">
+          <button class="btn mini" id="btnQrPng">Tải ảnh QR</button>
+          <button class="btn mini" id="btnCopy">Chép link</button>
+          <button class="btn mini" id="btnNewCode">Đổi mã QR</button>
+        </div>
+        <p class="small" style="margin:0">Mỗi cơ sở một mã QR riêng. Đổi mã thì mã QR cũ (kể cả bản đã in) không vào chơi được nữa.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="status"><h2 style="font-size:20px">Bảng xếp hạng</h2><span class="small" id="updated"></span><span class="sp" style="flex:1"></span><button class="btn mini" id="btnCsv">Tải Excel (CSV)</button></div>
+      <table>
+        <thead><tr><th>Hạng</th><th>Tên</th><th>Số điện thoại</th><th style="text-align:right">Điểm</th><th style="text-align:right">Logo</th><th>Xong lúc</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="small" id="extra" style="margin:10px 0 0"></p>
+    </div>
+  </div>
+</div>
+
+<div class="proj" id="proj">
+  <button class="x" id="projExit">Thoát (Esc)</button>
+  <div class="ph">
+    <img id="projLogo" alt="Tiktak" src="">
+    <h2>Hứng quà <span class="accent">Noel</span> · <span id="projSite"></span></h2>
+    <div class="state" id="projState"></div>
+  </div>
+  <div class="body">
+    <div class="qcol">
+      <canvas id="projQr" width="600" height="600"></canvas>
+      <div class="big">Quét để chơi</div>
+      <div class="sub">Mỗi người 1 lượt · 45 giây</div>
+    </div>
+    <div class="lcol"><h3 id="projTitle">Bảng xếp hạng trực tiếp</h3><div class="rows" id="projRows"></div></div>
+    <div class="podium" id="podium"></div>
+  </div>
+  <div class="foot"><span id="projCount"></span><span>Bằng điểm: ai chơi xong trước xếp trên</span></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="qr.js"></script>
+<script>
+(() => {
+"use strict";
+const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+const BACKEND = LOCAL ? { url: location.origin, key: "dev" } : { url: "https://pxabnuplrugmpiagghzk.supabase.co", key: "sb_publishable_VNXxwxVch5c2owtoGAUTyQ_SSYpiqFR" };
+const GAME_URL = new URL("./", location.href).href;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const hhmm = t => t ? new Date(t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
+const mask = p => p ? p.slice(0, 3) + "x xxx " + p.slice(-3) : "";
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2600); }
+
+async function rpc(fn, args) {
+  for (let i = 1; ; i++) {
+    try {
+      const res = await fetch(BACKEND.url + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "Content-Type": "application/json", apikey: BACKEND.key }, body: JSON.stringify(args || {}) });
+      const body = await res.json().catch(() => null);
+      if (res.ok) return body;
+      const e = new Error((body && body.message) || "HTTP " + res.status); e.code = body && body.message;
+      if (res.status < 500 || i >= 3) throw e;
+    } catch (e) { if (e.code || i >= 3) throw e; }
+    await new Promise(r => setTimeout(r, 500 * i));
+  }
+}
+
+// logo: dùng lại ảnh logo nhúng trong trang game
+fetch(GAME_URL + "index.html").then(r => r.text()).then(t => { const m = t.match(/class="logo" src="(data:image\/png;base64,[^"]+)"/); if (m) { $("#logo").src = m[1]; $("#projLogo").src = m[1]; } }).catch(() => {});
+
+let KEY = sessionStorage.getItem("hqn-admin") || "";
+let SITES = [], CODE = "", CUR = localStorage.getItem("hqn-admin-cs") || "TT3", RES = null;
+
+async function login() {
+  const k = $("#key").value || KEY; $("#loginErr").textContent = "";
+  if (!k) return;
+  $("#btnLogin").disabled = true;
+  try {
+    if (!(await rpc("hqn_admin_check", { p_key: k }))) { $("#loginErr").textContent = "Sai mật khẩu."; KEY = ""; sessionStorage.removeItem("hqn-admin"); return; }
+    KEY = k; sessionStorage.setItem("hqn-admin", k);
+    $("#login").hidden = true; $("#app").hidden = false; $("#btnLogout").hidden = false;
+    await refresh(); loop();
+  } catch (e) { $("#loginErr").textContent = "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại."; }
+  finally { $("#btnLogin").disabled = false; }
+}
+$("#btnLogin").addEventListener("click", login);
+$("#key").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+$("#btnLogout").addEventListener("click", () => { sessionStorage.removeItem("hqn-admin"); location.reload(); });
+
+async function refresh() {
+  const [a, r] = await Promise.all([rpc("hqn_admin_sites", { p_key: KEY }), rpc("hqn_admin_results", { p_key: KEY, p_cs: CUR })]);
+  SITES = a.sites; CODE = a.entry_code; RES = r;
+  if (!SITES.some(s => s.cs === CUR)) CUR = SITES[0].cs;
+  render();
+}
+let loopT = 0;
+function loop() { clearTimeout(loopT); loopT = setTimeout(() => refresh().catch(() => {}).finally(loop), 3000); }
+
+const site = () => SITES.find(s => s.cs === CUR);
+const playUrl = () => GAME_URL + "?cs=" + CUR + "&k=" + encodeURIComponent(CODE);
+let lastQr = "";
+function drawQr(canvas, text) {
+  const q = qrcode(0, "M"); q.addData(text); q.make();
+  const n = q.getModuleCount(), ctx = canvas.getContext("2d"), size = canvas.width, cell = size / n;
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, size, size); ctx.fillStyle = "#0E1626";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) ctx.fillRect(Math.floor(c * cell), Math.floor(r * cell), Math.ceil(cell), Math.ceil(cell));
+}
+
+function render() {
+  const s = site(); if (!s) return;
+  $("#tabs").innerHTML = SITES.map(x => `<button data-cs="${x.cs}" class="${x.cs === CUR ? "on" : ""}">${esc(x.name.replace("Tiktak ", "TT "))}<span class="dot ${x.status}"></span></button>`).join("");
+  $("#siteName").textContent = s.name;
+  const pill = $("#pillStatus"); pill.className = "pill " + s.status;
+  pill.textContent = { waiting: "Chưa mở", open: "Đang mở", closed: "Đã kết thúc" }[s.status];
+  $("#pillPractice").hidden = !s.practice;
+  $("#nPlayers").textContent = s.players; $("#nPlaying").textContent = s.playing; $("#nRound").textContent = s.round;
+  $("#actOpen").hidden = s.status !== "waiting"; $("#actClose").hidden = s.status !== "open"; $("#actReopen").hidden = s.status !== "closed";
+  $("#actPractice").textContent = s.practice ? "Tắt chế độ thử" : "Bật chế độ thử";
+  $("#hint").textContent = s.status === "waiting" ? "Khách quét QR sẽ thấy “Chờ BTC mở game”. Bấm Mở game khi bắt đầu chơi."
+    : s.status === "open" ? "Khách đang chơi. Bấm Kết thúc game khi hết giờ; ai đang chơi dở vẫn được tính điểm nếu xong trong 2 phút."
+    : "Bảng đã chốt. Điện thoại của khách hiện “Kết quả chung cuộc”. Đọc tên Top 3 và đối chiếu màn hình.";
+  const url = playUrl();
+  if (url !== lastQr) { lastQr = url; drawQr($("#qr"), url); drawQr($("#projQr"), url); }
+  $("#qrUrl").textContent = url;
+  const rows = (RES && RES.site.cs === CUR) ? RES.rows : [];
+  $("#rows").innerHTML = rows.length ? rows.map(r => `<tr class="t${r.rank}"><td><span class="rk ${r.rank <= 3 ? "r" + r.rank : ""}">${r.rank}</span></td><td>${esc(r.name)}</td><td>${esc(r.phone)}</td>
+      <td class="n">${r.score}</td><td class="n">${r.logos}</td><td>${hhmm(r.finished_at)}</td><td><button class="btn mini" data-replay="${esc(r.phone)}">Cho chơi lại</button></td></tr>`).join("")
+    : `<tr><td colspan="7" class="muted">Chưa có ai có điểm ở đợt này.</td></tr>`;
+  $("#updated").textContent = "cập nhật " + hhmm(Date.now());
+  $("#extra").textContent = RES ? `${RES.quits} người bỏ lượt · ${RES.unfinished} lượt chưa xong (đang chơi hoặc tắt máy giữa chừng)` : "";
+  renderProj();
+}
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button[data-cs]"); if (!b) return; CUR = b.dataset.cs; localStorage.setItem("hqn-admin-cs", CUR); RES = null; render(); refresh().catch(() => {}); });
+
+// Nút nguy hiểm: bấm lần 1 để "lên đạn", bấm lần 2 trong 4 giây mới chạy (không dùng hộp thoại confirm)
+function armed(btn, label, run) {
+  btn.addEventListener("click", async () => {
+    if (!btn.classList.contains("armed")) { btn.classList.add("armed"); btn.dataset.t = btn.textContent; btn.textContent = label; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.classList.remove("armed"); btn.textContent = btn.dataset.t; }, 4000); return; }
+    clearTimeout(btn._t); btn.classList.remove("armed"); btn.textContent = btn.dataset.t; await run();
+  });
+}
+async function act(action, msg) {
+  try { await rpc("hqn_admin_set", { p_key: KEY, p_cs: CUR, p_action: action }); toast(msg); await refresh(); }
+  catch (e) { toast(e.code === "FORBIDDEN" ? "Hết phiên đăng nhập, đăng nhập lại." : "Không thực hiện được, thử lại."); }
+}
+$("#actOpen").addEventListener("click", () => act("open", "Đã mở game. Khách quét QR là chơi được."));
+armed($("#actClose"), "Bấm lần nữa để kết thúc", () => act("close", "Đã kết thúc game. Bảng xếp hạng đã chốt."));
+$("#actReopen").addEventListener("click", () => act("reopen", "Đã mở lại game."));
+$("#actPractice").addEventListener("click", () => act(site().practice ? "practice_off" : "practice_on", site().practice ? "Đã tắt chế độ thử: mỗi khách 1 lượt." : "Đã bật chế độ thử: được chơi nhiều lần."));
+armed($("#actNewRound"), "Bấm lần nữa: bảng về 0", () => act("new_round", "Đã bắt đầu đợt chơi mới."));
+armed($("#btnNewCode"), "Bấm lần nữa để đổi", async () => {
+  try { CODE = await rpc("hqn_admin_new_code", { p_key: KEY }); render(); toast("Đã đổi mã. Nhớ in lại mã QR mới."); } catch (e) { toast("Không đổi được, thử lại."); }
+});
+$("#rows").addEventListener("click", e => {
+  const b = e.target.closest("button[data-replay]"); if (!b) return;
+  if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Bấm lần nữa"; setTimeout(() => { b.classList.remove("armed"); b.textContent = "Cho chơi lại"; }, 4000); return; }
+  rpc("hqn_admin_allow_replay", { p_key: KEY, p_cs: CUR, p_phone: b.dataset.replay }).then(() => { toast("Đã xoá điểm, khách này được chơi lại."); refresh(); }).catch(() => toast("Không thực hiện được."));
+});
+$("#btnQrPng").addEventListener("click", () => {
+  const c = document.createElement("canvas"); c.width = c.height = 1200; drawQr(c, playUrl());
+  const a = document.createElement("a"); a.download = "QR-Hung-qua-Noel-" + CUR + ".png"; a.href = c.toDataURL("image/png"); a.click();
+});
+$("#btnCopy").addEventListener("click", () => { navigator.clipboard && navigator.clipboard.writeText(playUrl()).then(() => toast("Đã chép link vào chơi."), () => toast(playUrl())); });
+$("#btnCsv").addEventListener("click", () => {
+  const rows = RES ? RES.rows : [];
+  const lines = [["Hạng", "Tên", "Số điện thoại", "Điểm", "Logo", "Xong lúc"], ...rows.map(r => [r.rank, r.name, "'" + r.phone, r.score, r.logos, new Date(r.finished_at).toLocaleString("vi-VN")])];
+  const csv = "﻿" + lines.map(l => l.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\r\n");
+  const a = document.createElement("a"); a.download = "Hung-qua-Noel-" + CUR + "-dot" + (site() ? site().round : 1) + ".csv"; a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.click();
+});
+
+// ---------- màn hình chiếu ----------
+function renderProj() {
+  const s = site(); if (!s || !$("#proj").classList.contains("on")) return;
+  const final = s.status === "closed", rows = RES ? RES.rows : [];
+  $("#proj").classList.toggle("final", final);
+  $("#projSite").textContent = s.name;
+  $("#projState").innerHTML = final ? '<span style="color:var(--gold)">KẾT QUẢ CHUNG CUỘC</span>' : s.status === "open" ? '<span class="pulse"></span> Đang chơi' : "Sắp bắt đầu";
+  $("#projTitle").textContent = "Bảng xếp hạng trực tiếp";
+  $("#projRows").innerHTML = rows.slice(0, 10).map(r => `<div class="row ${r.rank <= 3 ? "p" + r.rank : ""}"><div class="r">${r.rank}</div><div class="nm">${esc(r.name)}<span class="ph2">${mask(r.phone)}</span></div><div class="sc">${r.score}</div></div>`).join("")
+    || '<div class="row"><div class="nm" style="color:var(--muted)">Chưa có ai chơi. Quét mã QR để mở màn!</div></div>';
+  const pod = i => { const r = rows[i]; return r ? `<div class="pod p${i + 1}"><div class="r">${i + 1}</div><div class="nm">${esc(r.name)}</div><div class="ph2">${mask(r.phone)}</div><div class="sc">${r.score}</div></div>` : `<div class="pod p${i + 1} empty"><div class="r">${i + 1}</div></div>`; };
+  $("#podium").innerHTML = pod(1) + pod(0) + pod(2);
+  $("#projCount").textContent = s.players + " người đã chơi";
+}
+$("#actScreen").addEventListener("click", () => {
+  $("#proj").classList.add("on"); renderProj();
+  const el = document.documentElement; if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+});
+const exitProj = () => { $("#proj").classList.remove("on"); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
+$("#projExit").addEventListener("click", exitProj);
+addEventListener("keydown", e => { if (e.key === "Escape") exitProj(); });
+
+if (KEY) login();
+})();
+</script>
+</body>
+</html>

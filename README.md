@@ -1,36 +1,58 @@
 # Hứng quà Noel · Tiktak Co-working Space
 
-Bản demo mini-game Giáng sinh 2026 cho chuỗi Tiktak Co-working Space. Khách lái xe trượt tuyết T!KTAK trong 45 giây, hứng logo Tiktak, ngôi sao, hộp quà và né cục than. Chơi xong thấy ngay mình đứng thứ mấy tại cơ sở và trong toàn chuỗi.
+Mini-game Giáng sinh 2026 cho tiệc happy hour tại các cơ sở Tiktak. Khách quét mã QR, lái xe trượt tuyết T!KTAK trong 45 giây để hứng logo Tiktak, ngôi sao và hộp quà, né cục than. Mọi người chơi cùng lúc. Bảng xếp hạng chung của cơ sở cập nhật trực tiếp trên điện thoại từng người và trên màn hình chiếu. Hết giờ, BTC đọc tên Top 3 lên nhận quà và đối chiếu với màn hình điện thoại của người thắng.
 
-> **Mỗi khách chỉ chơi 1 lượt.** Để nội bộ thử game không giới hạn, thêm `?test=1` vào link.
+| Trang | Link |
+|---|---|
+| Game (khách mở bằng mã QR) | https://vngroup23.github.io/tiktak-noel-game/?cs=TT3&k=MÃ |
+| Trang BTC (có mật khẩu) | https://vngroup23.github.io/tiktak-noel-game/admin.html |
 
-## Chạy thử
+## Chạy một buổi tiệc
 
-Không cần build: mở trực tiếp `index.html` trên trình duyệt, hoặc chạy:
+1. Mở trang BTC, đăng nhập, chọn cơ sở. Tải ảnh QR để in, hoặc bấm **Màn hình chiếu** để chiếu QR và bảng xếp hạng lên TV.
+2. Trước giờ tiệc, nếu cần chơi thử thì bật **Chế độ thử** (một người được chơi nhiều lần). Thử xong bấm **Đợt chơi mới** để bảng về 0 rồi tắt chế độ thử.
+3. Đến giờ, bấm **Mở game**. Khách quét QR, nhập tên và số điện thoại rồi chơi. Mỗi số điện thoại và mỗi điện thoại chỉ được chơi 1 lượt.
+4. Hết giờ, bấm **Kết thúc game** (bấm 2 lần). Ai đang chơi dở vẫn được tính điểm nếu xong trong 2 phút. Điện thoại của mọi người chuyển sang **Kết quả chung cuộc**, màn hình chiếu hiện bục Top 3.
+5. Đọc tên Top 3. Người thắng đưa điện thoại: màn hình hiện tên, 6 số điện thoại, vị trí và chữ "Bạn thuộc Top 3". Trang BTC có số điện thoại đầy đủ và nút tải Excel.
 
-```bash
-python3 -m http.server 8765
-# rồi mở http://127.0.0.1:8765
-```
+Bằng điểm thì ai chơi xong trước xếp trên, nên Top 3 không bao giờ hoà.
 
-Game tối ưu cho điện thoại (dọc). Trên máy tính dùng chuột hoặc phím ← → / A D, phím P để tạm dừng. Thêm `?cs=TT3` vào link để chọn sẵn cơ sở (TT1, TT2, TT3, TT5, TT8), dùng cho mã QR đặt tại từng cơ sở.
-
-## Cơ chế
+## Cơ chế game
 
 | Vật phẩm | Hiệu ứng |
 |---|---|
 | Logo Tiktak | +50 điểm |
-| Hộp quà | +10 điểm |
 | Ngôi sao | +30 điểm |
+| Hộp quà | +10 điểm |
 | Đồng hồ | +5 giây |
 | Cục than | −20 điểm, mất combo |
 
-Hứng liên tiếp 5 món thì điểm nhân 2, liên tiếp 10 món thì nhân 3. Để rơi logo, quà, ngôi sao hoặc dính than là mất combo.
+Hứng liên tiếp 5 món thì điểm nhân 2, liên tiếp 10 món thì nhân 3. Để rơi logo, quà, ngôi sao hoặc dính than là mất combo. Game không có phần bốc quà: quà cho Top 3 do từng cơ sở chuẩn bị.
 
-**Lượt chơi và xếp hạng:** mỗi khách (mỗi số điện thoại, mỗi máy) chơi 1 lượt. Bấm "Bắt đầu" là đã dùng lượt. Màn kết quả hiện vị trí của khách tại cơ sở và toàn chuỗi. Game không có phần bốc quà: quà cho người chơi do từng cơ sở thông báo riêng.
+## Cấu trúc
 
-## Lưu ý về bản demo
+- `index.html`: game (một file, không cần build)
+- `admin.html`: trang BTC: mở và kết thúc game, mã QR từng cơ sở, màn hình chiếu, bảng kết quả, cho một khách chơi lại, xuất CSV
+- `qr.js`: thư viện tạo mã QR (qrcode-generator, MIT)
+- `supabase/schema.sql`: bảng nằm trong schema `hqn`, không lộ ra API. Trang web chỉ gọi được các hàm `public.hqn_*`. Máy chủ kiểm tra mã QR, giới hạn 1 lượt, thời gian chơi và điểm hợp lệ.
 
-- Dữ liệu (lượt chơi, bảng xếp hạng) chỉ lưu trên trình duyệt đang mở (localStorage). Bảng xếp hạng có tên người chơi mẫu, nên vị trí trong demo chỉ để minh hoạ.
-- Trang lễ tân dùng PIN demo `2412`, có nút cho máy đang mở chơi lại 1 lượt.
-- Bản chạy thật cần máy chủ để xếp hạng chung giữa mọi người chơi, chặn mỗi số điện thoại chơi quá 1 lượt và chống gian lận điểm.
+Dùng chung Supabase project với minigame 23 năm và khảo sát GPCN. Nếu chạy lại `schema.sql` của minigame thì phải chạy lại file schema này, vì file của minigame thu hồi quyền mọi hàm trong `public`.
+
+## Lệnh
+
+```sh
+npm install
+npm run dev                                   # chạy thử trên máy với Postgres thật (PGlite) trong bộ nhớ, mật khẩu BTC: test
+npm run db -- apply supabase/schema.sql       # tạo hoặc cập nhật bảng và hàm trên Supabase (chạy lại nhiều lần vẫn an toàn)
+npm run db -- set-admin-key                   # đặt mật khẩu BTC = HQN_ADMIN_KEY trong .env.local
+npm run db -- entry-code                      # xem mã sự kiện trong mã QR
+npm run smoke                                 # kiểm tra database thật, chạy trong transaction rồi rollback
+```
+
+`npm run dev` mở http://127.0.0.1:5190/?cs=TT3&k=TEST01 (game) và http://127.0.0.1:5190/admin.html (BTC).
+
+`.env.local` (không commit) chứa `DB_PASSWORD_ENC`, `SUPABASE_REF` và `HQN_ADMIN_KEY`.
+
+## Đưa lên mạng
+
+GitHub Pages phục vụ thẳng từ nhánh `main` (không có bước build). Mỗi lần `git push` thì khoảng 1 phút sau trang được cập nhật.

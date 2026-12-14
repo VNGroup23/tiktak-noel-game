@@ -1,1 +1,5 @@
+.env.local
+node_modules/
 .DS_Store
+Tiktak-Hung-qua-Noel-demo.html
+logo-white.png
