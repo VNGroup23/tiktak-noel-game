@@ -781,12 +781,12 @@ function pointerX(e) { const r = canvas.getBoundingClientRect(); return (e.touch
 // nơi trình duyệt trong app (Zalo, Messenger...) và iOS dùng cho cử chỉ vuốt quay lại. Chuột trên máy tính vẫn đi theo con trỏ.
 let drag = null; const DRAG_GAIN = 1.35;
 canvas.addEventListener("pointerdown", e => { if (!G) return; e.preventDefault();
-  if (e.pointerType === "mouse") G.sled.tx = pointerX(e); else if (!drag) drag = { id: e.pointerId, x: pointerX(e) };
+  if (e.pointerType === "mouse") G.sled.tx = pointerX(e); else if (!drag || performance.now() - drag.t > 1500) drag = { id: e.pointerId, x: pointerX(e), t: performance.now() };
   canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId); });
 canvas.addEventListener("pointermove", e => { if (!G) return;
   if (e.pointerType === "mouse") { G.sled.tx = pointerX(e); return; }
-  if (!drag) { if (e.buttons) drag = { id: e.pointerId, x: pointerX(e) }; return; } // ngón còn lại tiếp quản khi ngón đang lái đã nhấc, không làm xe nhảy
-  if (e.pointerId === drag.id) { const x = pointerX(e); G.sled.tx += (x - drag.x) * DRAG_GAIN; drag.x = x; } });
+  if (!drag) { if (e.buttons & 1) drag = { id: e.pointerId, x: pointerX(e), t: performance.now() }; return; } // ngón còn lại tiếp quản khi ngón đang lái đã nhấc, không làm xe nhảy
+  if (e.pointerId === drag.id) { const x = pointerX(e); G.sled.tx += (x - drag.x) * DRAG_GAIN; drag.x = x; drag.t = performance.now(); } });
 const endDrag = e => { if (drag && e.pointerId === drag.id) drag = null; };
 canvas.addEventListener("pointerup", endDrag); canvas.addEventListener("pointercancel", endDrag);
 canvas.addEventListener("touchmove", e => e.preventDefault(), { passive: false });
