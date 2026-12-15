@@ -286,7 +286,8 @@ function render() {
   $("#nPlayers").textContent = s.players; $("#nPlaying").textContent = s.playing; $("#nRound").textContent = s.round;
   $("#actOpen").hidden = s.status !== "waiting"; $("#actClose").hidden = s.status !== "open"; $("#actReopen").hidden = s.status !== "closed";
   $("#actPractice").textContent = s.practice ? "Tắt chế độ thử" : "Bật chế độ thử";
-  $("#hint").textContent = s.status === "waiting" ? "Khách quét QR sẽ thấy “Chờ BTC mở game”. Bấm Mở game khi bắt đầu chơi."
+  $("#hint").textContent = s.status === "waiting" ? (s.practice ? "Chế độ thử đang bật nhưng game CHƯA MỞ: khách vẫn thấy “Chờ BTC mở game”. Bấm Mở game để chơi thử." : "Khách quét QR sẽ thấy “Chờ BTC mở game”. Bấm Mở game khi bắt đầu chơi.")
+    : s.status === "open" && s.practice ? "Đang mở ở chế độ thử: mỗi người chơi được nhiều lần. Trước giờ tiệc nhớ Tắt chế độ thử rồi bấm Đợt chơi mới để bảng về 0."
     : s.status === "open" ? "Khách đang chơi. Bấm Kết thúc game khi hết giờ; ai đang chơi dở vẫn được tính điểm nếu xong trong 2 phút."
     : "Bảng đã chốt. Điện thoại của khách hiện “Kết quả chung cuộc”. Đọc tên Top 3 và đối chiếu màn hình.";
   const url = playUrl();
