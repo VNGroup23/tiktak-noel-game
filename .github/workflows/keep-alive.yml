@@ -1,0 +1,18 @@
+name: Keep Supabase awake
+
+# Free Supabase projects pause after 7 idle days. Read the game state once a day.
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read game state
+        run: |
+          curl -fsS -X POST "https://nbzrilbzhwvfkysmsjqb.supabase.co/rest/v1/rpc/hqn_state" \
+            -H "apikey: sb_publishable_TO07VTmzEv7HkQF944Zitg_76Xnu8g_" \
+            -H "Content-Type: application/json" \
+            -d '{"p_cs":"TT3"}'
