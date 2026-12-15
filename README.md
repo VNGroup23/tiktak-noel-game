@@ -36,22 +36,21 @@ Hứng liên tiếp 5 món thì điểm nhân 2, liên tiếp 10 món thì nhân
 - `qr.js`: thư viện tạo mã QR (qrcode-generator, MIT)
 - `supabase/schema.sql`: bảng nằm trong schema `hqn`, không lộ ra API. Trang web chỉ gọi được các hàm `public.hqn_*`. Máy chủ kiểm tra mã QR, giới hạn 1 lượt, thời gian chơi và điểm hợp lệ.
 
-Dùng chung Supabase project với minigame 23 năm và khảo sát GPCN. Nếu chạy lại `schema.sql` của minigame thì phải chạy lại file schema này, vì file của minigame thu hồi quyền mọi hàm trong `public`.
+Supabase: project riêng `tiktak-noel` (ref `nbzrilbzhwvfkysmsjqb`, Singapore, gói Free) trong tổ chức "VNGroup Minigame", đăng nhập supabase.com bằng GitHub `phamlinh278work`. Project miễn phí tự tạm dừng nếu 7 ngày không có truy cập.
+
+Cài lần đầu hoặc cập nhật hàm: mở SQL Editor của project, dán `supabase/schema.sql` rồi bấm Run (chạy lại vẫn an toàn). Mật khẩu BTC chỉ lưu bản băm: `update hqn.config set admin_key_hash = extensions.crypt('<mật khẩu>', extensions.gen_salt('bf')) where id = 1;`
 
 ## Lệnh
 
 ```sh
 npm install
 npm run dev                                   # chạy thử trên máy với Postgres thật (PGlite) trong bộ nhớ, mật khẩu BTC: test
-npm run db -- apply supabase/schema.sql       # tạo hoặc cập nhật bảng và hàm trên Supabase (chạy lại nhiều lần vẫn an toàn)
-npm run db -- set-admin-key                   # đặt mật khẩu BTC = HQN_ADMIN_KEY trong .env.local
-npm run db -- entry-code                      # xem mã sự kiện trong mã QR
-npm run smoke                                 # kiểm tra database thật, chạy trong transaction rồi rollback
+npm run live                                  # chơi thử 1 lượt trên Supabase thật qua API (cơ sở TT3, ~45 giây), rồi xoá lượt đó
 ```
 
 `npm run dev` mở http://127.0.0.1:5190/?cs=TT3&k=TEST01 (game) và http://127.0.0.1:5190/admin.html (BTC).
 
-`.env.local` (không commit) chứa `DB_PASSWORD_ENC`, `SUPABASE_REF` và `HQN_ADMIN_KEY`.
+`.env.local` (không commit) chứa `HQN_ADMIN_KEY` (mật khẩu trang BTC).
 
 ## Đưa lên mạng
 

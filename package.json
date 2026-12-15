@@ -5,13 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
-    "db": "node scripts/db.mjs",
-    "smoke": "node scripts/smoke-test.mjs",
-    "vendor": "node scripts/vendor-qr.mjs"
+    "vendor": "node scripts/vendor-qr.mjs",
+    "live": "node scripts/live-check.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.3.0",
-    "pg": "^8.23.1",
     "qrcode-generator": "^1.4.4"
   }
 }

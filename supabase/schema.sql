@@ -1,5 +1,5 @@
 -- Hứng quà Noel (Tiktak) · database schema and API on Supabase (Postgres 17).
--- Shares the Supabase project with the anniversary minigame and the GPCN survey. Safe to re-run.
+-- Own Supabase project (tiktak-noel). Paste into the SQL Editor and Run; safe to re-run.
 --
 -- Data lives in the "hqn" schema, which the API does not expose and the public roles cannot
 -- use. The game and the BTC page only call the public.hqn_* SECURITY DEFINER functions below.
@@ -7,9 +7,6 @@
 -- How an event works: BTC opens the game for one site, guests scan the QR code (it carries the
 -- site and the entry code), each guest plays once, BTC ends the game and reads the Top 3. Each
 -- "round" is one event; starting a new round leaves the old scores out of the board.
---
--- NOTE: the minigame's schema.sql revokes execute on every function in public. If it is re-run,
--- re-run this file afterwards to restore the grants at the bottom.
 
 create schema if not exists hqn;
 revoke all on schema hqn from public, anon, authenticated;
