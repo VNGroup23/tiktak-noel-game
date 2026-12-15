@@ -36,7 +36,7 @@ Hứng liên tiếp 5 món thì điểm nhân 2, liên tiếp 10 món thì nhân
 - `qr.js`: thư viện tạo mã QR (qrcode-generator, MIT)
 - `supabase/schema.sql`: bảng nằm trong schema `hqn`, không lộ ra API. Trang web chỉ gọi được các hàm `public.hqn_*`. Máy chủ kiểm tra mã QR, giới hạn 1 lượt, thời gian chơi và điểm hợp lệ.
 
-Supabase: project riêng `tiktak-noel` (ref `nbzrilbzhwvfkysmsjqb`, Singapore, gói Free) trong tổ chức "VNGroup Minigame", đăng nhập supabase.com bằng "Continue with GitHub" (tài khoản GitHub đang đăng nhập trên Chrome, không phải `phamlinh278work`). Project miễn phí tự tạm dừng nếu 7 ngày không có truy cập.
+Supabase: project riêng `tiktak-noel` (ref `nbzrilbzhwvfkysmsjqb`, Singapore, gói Free) trong tổ chức "VNGroup Minigame", đăng nhập supabase.com bằng "Continue with GitHub" bằng tài khoản GitHub `phamthuylinh2782000-jpg` (tài khoản này cũng là quản trị repo). Project miễn phí tự tạm dừng nếu 7 ngày không có truy cập, nên `.github/workflows/keep-alive.yml` gọi vào game mỗi ngày lúc 8 giờ sáng.
 
 Cài lần đầu hoặc cập nhật hàm: mở SQL Editor của project, dán `supabase/schema.sql` rồi bấm Run (chạy lại vẫn an toàn). Mật khẩu BTC chỉ lưu bản băm: `update hqn.config set admin_key_hash = extensions.crypt('<mật khẩu>', extensions.gen_salt('bf')) where id = 1;`
 
