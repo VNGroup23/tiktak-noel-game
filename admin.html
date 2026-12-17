@@ -78,35 +78,42 @@ tr.t1 td,tr.t2 td,tr.t3 td{font-weight:700}
 /* ---------- projector ---------- */
 .proj{position:fixed;inset:0;z-index:40;background:radial-gradient(1400px 700px at 50% -10%,#22355A 0%,#0B1220 65%);display:none;padding:3.2vh 3.2vw;overflow:hidden}
 .proj.on{display:flex;flex-direction:column}
-.proj .ph{display:flex;align-items:center;gap:2vw}
+.proj .ph{display:flex;align-items:center;gap:2vw;padding-right:8vw}
+.proj.on ~ .toast{display:none}
 .proj .ph img{height:6vh}
 .proj .ph h2{font-size:4.6vh;flex:1}
-.proj .ph .accent{background:linear-gradient(90deg,var(--gold),var(--orange) 55%,var(--orange2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.proj .accent{background:linear-gradient(90deg,var(--gold),var(--orange) 55%,var(--orange2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .proj .ph .state{font-size:2.4vh;font-weight:700;display:flex;align-items:center;gap:1vh}
-.proj .body{flex:1;display:grid;grid-template-columns:38% 1fr;gap:3vw;margin-top:3vh;min-height:0}
+.proj .body{flex:1;display:grid;grid-template-columns:1fr minmax(0,44%);align-items:center;gap:4vw;min-height:0;position:relative}
+.proj:not(.final) .ph,.proj:not(.final) .foot{display:none}
+.proj.final .body{margin-top:3vh}
+.proj .intro{display:flex;flex-direction:column;align-items:flex-start;gap:2.4vh;padding-left:2vw}
+.proj.final .intro{display:none}
+.proj .intro .ilogo{height:7.5vh}
+.proj .intro .eyebrow{margin:1vh 0 0;color:var(--gold);font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:2.3vh}
+.proj .intro h1{font-size:12vh;line-height:.95;font-weight:800}
+.proj .intro .isite{font-size:2.8vh;font-weight:600;padding:.8vh 2vh;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.proj .intro .lead{margin:0;font-size:3vh;line-height:1.4;color:var(--muted);max-width:52vw}
+.proj .intro .lead b{color:var(--ink)}
+.proj .steps{list-style:none;margin:.6vh 0 0;padding:0;display:flex;flex-direction:column;gap:1.6vh;counter-reset:st}
+.proj .steps li{counter-increment:st;display:flex;align-items:center;gap:1.6vh;font-size:3.2vh;font-weight:600}
+.proj .steps li::before{content:counter(st);width:5.4vh;height:5.4vh;flex:0 0 5.4vh;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;color:#3A2200;background:linear-gradient(180deg,#FFE08A,var(--orange))}
+.proj .pts{display:flex;flex-wrap:wrap;gap:1.2vh}
+.proj .pts span{font-size:2.3vh;padding:.8vh 1.6vh;border-radius:1.4vh;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.proj .pts b{font-family:var(--display);margin-right:.6vh}
+.proj .pts .pos{color:#7CE3A8}.proj .pts .neg{color:#FF8A8A}
+.proj .pts .hl{border-color:rgba(243,154,30,.55);background:rgba(243,154,30,.14)}
+.proj .istatus{display:flex;align-items:center;gap:1.4vh;font-size:2.8vh;font-weight:700;color:var(--gold)}
+.proj .istatus .n{font-family:var(--display);font-size:5vh;color:var(--ink);line-height:1}
+.proj .snow{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 30% 70%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 55% 15%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 75% 55%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 90% 85%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 45% 90%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 85% 10%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 20% 45%,#fff 50%,transparent 51%);background-size:420px 420px}
 .proj.final .body{grid-template-columns:1fr}
 .proj .qcol{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:3vh;padding:3vh}
 .proj.final .qcol{display:none}
-.proj .qcol canvas{width:min(30vw,52vh);height:min(30vw,52vh);background:#fff;border-radius:2.4vh;padding:1.6vh}
-.proj .qcol .big{font-family:var(--display);font-size:5vh;font-weight:800}
+.proj .qcol canvas{width:min(38vw,64vh);height:min(38vw,64vh);background:#fff;border-radius:2.4vh;padding:1.8vh}
+.proj .qcol .big{font-family:var(--display);font-size:5.6vh;font-weight:800}
 .proj .qcol .sub{font-size:2.4vh;color:var(--muted)}
-.proj .lcol{display:flex;flex-direction:column;min-height:0}
-.proj .lcol h3{font-size:3vh;color:var(--muted);font-family:var(--font);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-.proj .rows{margin-top:1.6vh;display:flex;flex-direction:column;gap:1.1vh;overflow:hidden}
-.proj .row{display:flex;align-items:center;gap:1.6vw;padding:1.2vh 1.6vw;border-radius:1.8vh;background:rgba(255,255,255,.05);font-size:3vh;transition:transform .4s}
-.proj .row .r{width:5.4vh;height:5.4vh;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:rgba(255,255,255,.1);flex:0 0 5.4vh}
-.proj .row .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-.proj .row .ph2{font-size:2.2vh;color:var(--muted);margin-left:1vw;font-weight:400}
-.proj .row .sc{font-family:var(--display);font-weight:800;font-size:3.8vh}
-.proj .row.p1{background:linear-gradient(90deg,rgba(255,209,102,.32),rgba(255,209,102,.08));font-size:3.8vh}
-.proj .row.p2{background:linear-gradient(90deg,rgba(220,226,236,.22),rgba(220,226,236,.05));font-size:3.5vh}
-.proj .row.p3{background:linear-gradient(90deg,rgba(242,190,142,.24),rgba(242,190,142,.05));font-size:3.3vh}
-.proj .row.p1 .r{background:linear-gradient(180deg,#FFE08A,#E9A825);color:#4A3100}
-.proj .row.p2 .r{background:linear-gradient(180deg,#EEF1F6,#AEB7C6);color:#2B3240}
-.proj .row.p3 .r{background:linear-gradient(180deg,#F2BE8E,#C47A3C);color:#3D1E05}
 .proj .podium{display:none}
 .proj.final .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:2vw;margin:2vh auto 0;width:min(100%,150vh)}
-.proj.final .lcol{display:none}
 .pod{text-align:center;border-radius:3vh 3vh 0 0;padding:3vh 2vw;background:rgba(255,255,255,.06)}
 .pod .r{font-family:var(--display);font-weight:800;font-size:9vh;line-height:1}
 .pod .nm{font-size:4.6vh;font-weight:700;margin-top:1vh;word-break:break-word}
@@ -189,6 +196,7 @@ tr.t1 td,tr.t2 td,tr.t3 td{font-weight:700}
 </div>
 
 <div class="proj" id="proj">
+  <div class="snow" aria-hidden="true"></div>
   <button class="x" id="projExit">Thoát (Esc)</button>
   <div class="ph">
     <img id="projLogo" alt="Tiktak" src="">
@@ -196,12 +204,21 @@ tr.t1 td,tr.t2 td,tr.t3 td{font-weight:700}
     <div class="state" id="projState"></div>
   </div>
   <div class="body">
+    <div class="intro">
+      <img class="ilogo" id="projLogo2" alt="Tiktak" src="">
+      <p class="eyebrow">Giáng sinh 2026 tại Tiktak</p>
+      <h1>Hứng quà <span class="accent">Noel</span></h1>
+      <div class="isite" id="projSite2"></div>
+      <p class="lead">Lái xe trượt tuyết hứng quà trong <b>45 giây</b>.<br>Hứng <b>logo Tiktak</b> để được nhiều điểm nhất.<br><b>Top 3</b> điểm cao nhất nhận quà.</p>
+      <ol class="steps"><li>Mở camera điện thoại</li><li>Quét mã QR bên cạnh</li><li>Điền tên, số điện thoại và chơi</li></ol>
+      <div class="pts"><span class="hl"><b class="pos">+50</b>Logo Tiktak</span><span><b class="pos">+30</b>Ngôi sao</span><span><b class="pos">+10</b>Hộp quà</span><span><b class="neg">−20</b>Cục than</span></div>
+      <div class="istatus" id="projStatus2"></div>
+    </div>
     <div class="qcol">
       <canvas id="projQr" width="600" height="600"></canvas>
       <div class="big">Quét để chơi</div>
-      <div class="sub">Mỗi người 1 lượt · 45 giây</div>
+      <div class="sub">Mỗi người 1 lượt</div>
     </div>
-    <div class="lcol"><h3 id="projTitle">Bảng xếp hạng trực tiếp</h3><div class="rows" id="projRows"></div></div>
     <div class="podium" id="podium"></div>
   </div>
   <div class="foot"><span id="projCount"></span><span>Bằng điểm: ai chơi xong trước xếp trên</span></div>
@@ -236,7 +253,7 @@ async function rpc(fn, args) {
 }
 
 // logo: dùng lại ảnh logo nhúng trong trang game
-fetch(GAME_URL + "index.html").then(r => r.text()).then(t => { const m = t.match(/class="logo" src="(data:image\/png;base64,[^"]+)"/); if (m) { $("#logo").src = m[1]; $("#projLogo").src = m[1]; } }).catch(() => {});
+fetch(GAME_URL + "index.html").then(r => r.text()).then(t => { const m = t.match(/class="logo" src="(data:image\/png;base64,[^"]+)"/); if (m) { $("#logo").src = m[1]; $("#projLogo").src = m[1]; $("#projLogo2").src = m[1]; } }).catch(() => {});
 
 let KEY = sessionStorage.getItem("hqn-admin") || "";
 let SITES = [], CODE = "", CUR = localStorage.getItem("hqn-admin-cs") || "TT3", RES = null;
@@ -346,9 +363,10 @@ function renderProj() {
   $("#proj").classList.toggle("final", final);
   $("#projSite").textContent = s.name;
   $("#projState").innerHTML = final ? '<span style="color:var(--gold)">KẾT QUẢ CHUNG CUỘC</span>' : s.status === "open" ? '<span class="pulse"></span> Đang chơi' : "Sắp bắt đầu";
-  $("#projTitle").textContent = "Bảng xếp hạng trực tiếp";
-  $("#projRows").innerHTML = rows.slice(0, 10).map(r => `<div class="row ${r.rank <= 3 ? "p" + r.rank : ""}"><div class="r">${r.rank}</div><div class="nm">${esc(r.name)}<span class="ph2">${mask(r.phone)}</span></div><div class="sc">${r.score}</div></div>`).join("")
-    || '<div class="row"><div class="nm" style="color:var(--muted)">Chưa có ai chơi. Quét mã QR để mở màn!</div></div>';
+  $("#projSite2").textContent = s.name;
+  $("#projStatus2").innerHTML = s.status === "open"
+    ? `<span class="pulse"></span> Đang mở · <span class="n">${s.players}</span> người đã chơi`
+    : "Sắp bắt đầu · quét mã để vào trước";
   const pod = i => { const r = rows[i]; return r ? `<div class="pod p${i + 1}"><div class="r">${i + 1}</div><div class="nm">${esc(r.name)}</div><div class="ph2">${mask(r.phone)}</div><div class="sc">${r.score}</div></div>` : `<div class="pod p${i + 1} empty"><div class="r">${i + 1}</div></div>`; };
   $("#podium").innerHTML = pod(1) + pod(0) + pod(2);
   $("#projCount").textContent = s.players + " người đã chơi";

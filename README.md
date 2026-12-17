@@ -9,7 +9,7 @@ Mini-game Giáng sinh 2026 cho tiệc happy hour tại các cơ sở Tiktak. Kh�
 
 ## Chạy một buổi tiệc
 
-1. Mở trang BTC, đăng nhập, chọn cơ sở. Tải ảnh QR để in, hoặc bấm **Màn hình chiếu** để chiếu QR và bảng xếp hạng lên TV.
+1. Mở trang BTC, đăng nhập, chọn cơ sở. Tải ảnh QR để in, hoặc bấm **Màn hình chiếu** để chiếu lên TV phần giới thiệu game và mã QR to (không hiện bảng xếp hạng lúc đang chơi).
 2. Trước giờ tiệc, nếu cần chơi thử thì bật **Chế độ thử** (một người được chơi nhiều lần). Thử xong bấm **Đợt chơi mới** để bảng về 0 rồi tắt chế độ thử.
 3. Đến giờ, bấm **Mở game**. Khách quét QR, nhập tên và số điện thoại rồi chơi. Mỗi số điện thoại và mỗi điện thoại chỉ được chơi 1 lượt.
 4. Hết giờ, bấm **Kết thúc game** (bấm 2 lần). Ai đang chơi dở vẫn được tính điểm nếu xong trong 2 phút. Điện thoại của mọi người chuyển sang **Kết quả chung cuộc**, màn hình chiếu hiện bục Top 3.
